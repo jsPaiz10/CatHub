@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>CatHub - Tu App de Gatos</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    nav ul li {
+      margin: 0 2rem;
+    }
+
+    nav ul li a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+    }
+
+    nav ul li a:hover {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav ul li a:hover::after {
+      width: 80%;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 20px 20px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: slideInDown 1s ease;
+    }
+
+    header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #667eea;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+
+    header img:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main Sections */
+    main {
+      display: grid;
+      gap: 2rem;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: slideInUp 1s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    section h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #764ba2;
+      margin: 1.5rem 0 1rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Lists */
+    ul, ol {
+      padding-left: 2rem;
+      margin: 1rem 0;
+    }
+
+    li {
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      background: rgba(102, 126, 234, 0.1);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    li:hover {
+      background: rgba(102, 126, 234, 0.2);
+      transform: translateX(10px);
+    }
+
+    /* Form */
+    .form-container {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .radio-group, .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .radio-item, .checkbox-item {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem;
+      background: white;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .radio-item:hover, .checkbox-item:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+    }
+
+    .radio-item input, .checkbox-item input {
+      margin-right: 0.5rem;
+      transform: scale(1.2);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e1e5e9;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    button {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    footer p {
+      margin: 0.5rem 0;
+      color: #666;
+    }
+
+    footer a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #764ba2;
+    }
+
+    /* Animations */
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul li {
+        margin: 0;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .radio-group, .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 120px 15px 20px;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      background: linear-gradient(45deg, #28a745, #20c997);
+      color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 1rem;
+      animation: slideInUp 0.5s ease;
+    }
+
+    /* Cat Facts */
+    .cat-facts {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .cat-facts h4 {
+      color: #d63384;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    /* Interactive Elements */
+    .interactive-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interactive-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s;
+    }
+
+         .interactive-card:hover::before {
+       left: 100%;
+     }
+
+     /* Social Feed Styles */
+     .social-feed {
+       display: flex;
+       flex-direction: column;
+       gap: 1.5rem;
+     }
+
+     .post {
+       background: white;
+       border-radius: 15px;
+       padding: 1.5rem;
+       box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+       transition: transform 0.3s ease, box-shadow 0.3s ease;
+       border: 1px solid #f0f0f0;
+     }
+
+     .post:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+     }
+
+     .post-header {
+       display: flex;
+       align-items: center;
+       margin-bottom: 1rem;
+       gap: 1rem;
+     }
+
+     .user-avatar {
+       width: 50px;
+       height: 50px;
+       border-radius: 50%;
+       object-fit: cover;
+       border: 2px solid #667eea;
+     }
+
+     .post-info {
+       flex: 1;
+     }
+
+     .post-info h4 {
+       margin: 0;
+       color: #333;
+       font-weight: 600;
+       font-size: 1rem;
+     }
+
+     .post-time {
+       color: #666;
+       font-size: 0.9rem;
+     }
+
+     .more-options {
+       background: none;
+       border: none;
+       color: #666;
+       cursor: pointer;
+       padding: 0.5rem;
+       border-radius: 50%;
+       transition: background-color 0.3s ease;
+     }
+
+     .more-options:hover {
+       background-color: #f0f0f0;
+     }
+
+     .post-content p {
+       margin-bottom: 1rem;
+       color: #333;
+       line-height: 1.5;
+     }
+
+     .post-image {
+       width: 100%;
+       height: 300px;
+       object-fit: cover;
+       border-radius: 10px;
+       margin-bottom: 1rem;
+       transition: transform 0.3s ease;
+     }
+
+     .post-image:hover {
+       transform: scale(1.02);
+     }
+
+     .post-actions {
+       display: flex;
+       gap: 1rem;
+       border-top: 1px solid #f0f0f0;
+       padding-top: 1rem;
+     }
+
+     .action-btn {
+       display: flex;
+       align-items: center;
+       gap: 0.5rem;
+       background: none;
+       border: none;
+       color: #666;
+       cursor: pointer;
+       padding: 0.5rem 1rem;
+       border-radius: 20px;
+       transition: all 0.3s ease;
+       font-size: 0.9rem;
+     }
+
+     .action-btn:hover {
+       background-color: #f0f0f0;
+       color: #333;
+     }
+
+     .like-btn.liked {
+       color: #e74c3c;
+       background-color: rgba(231, 76, 60, 0.1);
+     }
+
+     .like-btn.liked i {
+       animation: heartBeat 0.3s ease;
+     }
+
+     @keyframes heartBeat {
+       0%, 100% { transform: scale(1); }
+       50% { transform: scale(1.2); }
+     }
+
+     .load-more-container {
+       text-align: center;
+       margin-top: 2rem;
+     }
+
+     .load-more-btn {
+       background: linear-gradient(45deg, #667eea, #764ba2);
+       color: white;
+       border: none;
+       padding: 1rem 2rem;
+       border-radius: 25px;
+       font-size: 1rem;
+       font-weight: 600;
+       cursor: pointer;
+       transition: all 0.3s ease;
+     }
+
+     .load-more-btn:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+     }
+
+     .load-more-btn.loading {
+       pointer-events: none;
+       opacity: 0.7;
+     }
+
+     .load-more-btn.loading i {
+       animation: spin 1s linear infinite;
+     }
+
+     /* Upload Form Styles */
+     .upload-form {
+       display: flex;
+       flex-direction: column;
+       gap: 1.5rem;
+     }
+
+     .upload-area {
+       border: 2px dashed #667eea;
+       border-radius: 15px;
+       padding: 3rem 2rem;
+       text-align: center;
+       background: linear-gradient(135deg, #f8f9ff 0%, #e8ecff 100%);
+       transition: all 0.3s ease;
+       cursor: pointer;
+     }
+
+     .upload-area:hover {
+       border-color: #764ba2;
+       background: linear-gradient(135deg, #f0f4ff 0%, #e0e8ff 100%);
+     }
+
+     .upload-area.dragover {
+       border-color: #28a745;
+       background: linear-gradient(135deg, #f0fff4 0%, #e0ffe8 100%);
+       transform: scale(1.02);
+     }
+
+     .upload-content i {
+       font-size: 3rem;
+       color: #667eea;
+       margin-bottom: 1rem;
+     }
+
+     .upload-content h4 {
+       color: #333;
+       margin-bottom: 0.5rem;
+     }
+
+     .upload-content p {
+       color: #666;
+       margin-bottom: 1.5rem;
+     }
+
+     .select-file-btn {
+       background: linear-gradient(45deg, #667eea, #764ba2);
+       color: white;
+       border: none;
+       padding: 0.8rem 1.5rem;
+       border-radius: 20px;
+       font-weight: 600;
+       cursor: pointer;
+       transition: all 0.3s ease;
+     }
+
+     .select-file-btn:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+     }
+
+     .upload-preview {
+       position: relative;
+       border-radius: 15px;
+       overflow: hidden;
+       box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+     }
+
+     .upload-preview img {
+       width: 100%;
+       height: 300px;
+       object-fit: cover;
+     }
+
+     .remove-image-btn {
+       position: absolute;
+       top: 1rem;
+       right: 1rem;
+       background: rgba(0,0,0,0.7);
+       color: white;
+       border: none;
+       width: 40px;
+       height: 40px;
+       border-radius: 50%;
+       cursor: pointer;
+       transition: all 0.3s ease;
+     }
+
+     .remove-image-btn:hover {
+       background: rgba(231, 76, 60, 0.9);
+       transform: scale(1.1);
+     }
+
+     .post-form {
+       background: white;
+       border-radius: 15px;
+       padding: 1.5rem;
+       box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+     }
+
+     .post-form textarea {
+       width: 100%;
+       border: 2px solid #e1e5e9;
+       border-radius: 10px;
+       padding: 1rem;
+       font-size: 1rem;
+       font-family: inherit;
+       resize: vertical;
+       transition: border-color 0.3s ease;
+       box-sizing: border-box;
+     }
+
+     .post-form textarea:focus {
+       outline: none;
+       border-color: #667eea;
+       box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+     }
+
+     .post-form-actions {
+       display: flex;
+       justify-content: flex-end;
+       margin-top: 1rem;
+     }
+
+     .post-btn {
+       background: linear-gradient(45deg, #28a745, #20c997);
+       color: white;
+       border: none;
+       padding: 0.8rem 1.5rem;
+       border-radius: 20px;
+       font-weight: 600;
+       cursor: pointer;
+       transition: all 0.3s ease;
+     }
+
+     .post-btn:hover:not(:disabled) {
+       transform: translateY(-2px);
+       box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+     }
+
+     .post-btn:disabled {
+       background: #ccc;
+       cursor: not-allowed;
+       transform: none;
+       box-shadow: none;
+     }
+
+     /* Success notification */
+     .notification {
+       position: fixed;
+       top: 100px;
+       right: 20px;
+       background: linear-gradient(45deg, #28a745, #20c997);
+       color: white;
+       padding: 1rem 1.5rem;
+       border-radius: 10px;
+       box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+       z-index: 10000;
+       transform: translateX(400px);
+       transition: transform 0.3s ease;
+     }
+
+     .notification.show {
+       transform: translateX(0);
+     }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="#galeria"><i class="fas fa-images"></i> Galería</a></li>
+      <li><a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <header id="inicio">
+      <img src="https://tse1.explicit.bing.net/th/id/OIP.th-lmNdqvxfnYt4mwFgDNgHaEc?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gato" width="120" height="120">
+      <h1>🐱 CatHub 🐱</h1>
+      <p>Tu destino definitivo para explorar el fascinante mundo felino. Descubre, aprende y comparte tu amor por los gatos.</p>
+    </header>
+
+    <main>
+      <section id="galeria" class="interactive-card">
+        <h2><i class="fas fa-camera"></i> Galería Felina</h2>
+        
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="https://tse1.explicit.bing.net/th/id/OIP.th-lmNdqvxfnYt4mwFgDNgHaEc?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Un lindo gato">
+          </div>
+          <div class="gallery-item">
+            <img src="imagenes/lasana.webp" alt="una rica lasaña">
+          </div>
+          <div class="gallery-item">
+            <img src="imagenes/Agua.jpg" alt="Un gato mojado">
+          </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 1rem;">
+          <a href="https://www.freepik.es/fotos-vectores-gratis/gatos?log-in=google" target="_blank" rel="noopener noreferrer" style="color: #667eea; text-decoration: none; font-weight: 500;">
+            <i class="fas fa-external-link-alt"></i> Ver más imágenes de gatos
+          </a>
+        </p>
+      </section>
+
+      <section class="interactive-card">
+        <h2><i class="fas fa-heart"></i> Lo que les gusta a los gatos</h2>
+        <ul>
+          <li><i class="fas fa-utensils"></i> Comida deliciosa</li>
+          <li><i class="fas fa-gamepad"></i> Jugar con juguetes</li>
+          <li><i class="fas fa-pizza-slice"></i> Lasaña (¡como Garfield!)</li>
+          <li><i class="fas fa-bed"></i> Dormir en lugares cómodos</li>
+        </ul>
+      </section>
+
+      <section class="interactive-card">
+        <h2><i class="fas fa-exclamation-triangle"></i> Lo que les molesta</h2>
+        <ol>
+          <li><i class="fas fa-tint"></i> El agua (¡son muy limpios!)</li>
+          <li><i class="fas fa-ban"></i> <s>Los perros (a veces)</s></li>
+          <li><i class="fas fa-bell-slash"></i> Que los despierten de su siesta</li>
+          <li><i class="fas fa-hand-paper"></i> Caricias no deseadas</li>
+        </ol>
+      </section>
+
+      <section class="interactive-card">
+        <h2><i class="fas fa-shield-alt"></i> Cómo cuidar a tu gato</h2>
+        <ul>
+          <li><i class="fas fa-apple-alt"></i> Dieta equilibrada según su edad y salud</li>
+          <li><i class="fas fa-tint"></i> Agua fresca disponible 24/7</li>
+          <li><i class="fas fa-couch"></i> Lugar cómodo para dormir y descansar</li>
+          <li><i class="fas fa-user-md"></i> Chequeos veterinarios regulares</li>
+          <li><i class="fas fa-dice"></i> Juguetes y actividades para estimulación</li>
+        </ul>
+      </section>
+
+             <section class="interactive-card">
+         <h2><i class="fas fa-users"></i> Feed Social de Gatos</h2>
+         
+         <div class="social-feed">
+           <!-- Post de ejemplo -->
+           <div class="post">
+             <div class="post-header">
+               <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=50&h=50&fit=crop&crop=face" alt="Usuario" class="user-avatar">
+               <div class="post-info">
+                 <h4>CatLover123</h4>
+                 <span class="post-time">Hace 2 horas</span>
+               </div>
+               <button class="more-options"><i class="fas fa-ellipsis-h"></i></button>
+             </div>
+             
+             <div class="post-content">
+               <p>¡Mi gatito Luna durmiendo en su lugar favorito! 😴🐱</p>
+               <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=600&h=400&fit=crop" alt="Gato durmiendo" class="post-image">
+             </div>
+             
+             <div class="post-actions">
+               <button class="action-btn like-btn" data-likes="24">
+                 <i class="fas fa-heart"></i>
+                 <span>24</span>
+               </button>
+               <button class="action-btn comment-btn">
+                 <i class="fas fa-comment"></i>
+                 <span>8</span>
+               </button>
+               <button class="action-btn share-btn">
+                 <i class="fas fa-share"></i>
+                 <span>Compartir</span>
+               </button>
+             </div>
+           </div>
+
+           <!-- Post aleatorio -->
+           <div class="post">
+             <div class="post-header">
+               <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="Usuario" class="user-avatar">
+               <div class="post-info">
+                 <h4>GatoFeliz</h4>
+                 <span class="post-time">Hace 5 horas</span>
+               </div>
+               <button class="more-options"><i class="fas fa-ellipsis-h"></i></button>
+             </div>
+             
+             <div class="post-content">
+               <p>¡Mira qué travieso está Simba hoy! 🐾✨</p>
+               <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&h=400&fit=crop" alt="Gato travieso" class="post-image">
+             </div>
+             
+             <div class="post-actions">
+               <button class="action-btn like-btn" data-likes="42">
+                 <i class="fas fa-heart"></i>
+                 <span>42</span>
+               </button>
+               <button class="action-btn comment-btn">
+                 <i class="fas fa-comment"></i>
+                 <span>15</span>
+               </button>
+               <button class="action-btn share-btn">
+                 <i class="fas fa-share"></i>
+                 <span>Compartir</span>
+               </button>
+             </div>
+           </div>
+
+           <!-- Post aleatorio 2 -->
+           <div class="post">
+             <div class="post-header">
+               <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face" alt="Usuario" class="user-avatar">
+               <div class="post-info">
+                 <h4>AmanteDeGatos</h4>
+                 <span class="post-time">Hace 1 día</span>
+               </div>
+               <button class="more-options"><i class="fas fa-ellipsis-h"></i></button>
+             </div>
+             
+             <div class="post-content">
+               <p>Garfield disfrutando de su lasaña favorita 🍝😸</p>
+               <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&h=400&fit=crop" alt="Gato comiendo" class="post-image">
+             </div>
+             
+             <div class="post-actions">
+               <button class="action-btn like-btn" data-likes="67">
+                 <i class="fas fa-heart"></i>
+                 <span>67</span>
+               </button>
+               <button class="action-btn comment-btn">
+                 <i class="fas fa-comment"></i>
+                 <span>23</span>
+               </button>
+               <button class="action-btn share-btn">
+                 <i class="fas fa-share"></i>
+                 <span>Compartir</span>
+               </button>
+             </div>
+           </div>
+         </div>
+
+         <!-- Botón para cargar más posts -->
+         <div class="load-more-container">
+           <button class="load-more-btn" id="loadMoreBtn">
+             <i class="fas fa-sync-alt"></i> Cargar más gatos
+           </button>
+         </div>
+       </section>
+
+       <section class="interactive-card">
+         <h2><i class="fas fa-upload"></i> Comparte tu gato</h2>
+         
+         <div class="upload-form">
+           <div class="upload-area" id="uploadArea">
+             <div class="upload-content">
+               <i class="fas fa-cloud-upload-alt"></i>
+               <h4>Sube una foto de tu gato</h4>
+               <p>Arrastra y suelta una imagen o haz clic para seleccionar</p>
+               <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+               <button class="select-file-btn" onclick="document.getElementById('imageUpload').click()">
+                 Seleccionar archivo
+               </button>
+             </div>
+           </div>
+           
+           <div class="upload-preview" id="uploadPreview" style="display: none;">
+             <img id="previewImage" src="" alt="Vista previa">
+             <button class="remove-image-btn" onclick="removeImage()">
+               <i class="fas fa-times"></i>
+             </button>
+           </div>
+           
+           <div class="post-form">
+             <textarea id="postText" placeholder="¿Qué está haciendo tu gato? Comparte su historia... 😸" rows="3"></textarea>
+             <div class="post-form-actions">
+               <button class="post-btn" id="postBtn" disabled>
+                 <i class="fas fa-paper-plane"></i> Publicar
+               </button>
+             </div>
+           </div>
+         </div>
+       </section>
+
+       <section class="interactive-card">
+         <h2><i class="fas fa-user-edit"></i> Cuéntanos sobre tu gato</h2>
+        
+        <div class="cat-facts">
+          <h4><i class="fas fa-lightbulb"></i> ¿Sabías que?</h4>
+          <p>Los gatos pasan el 70% de su vida durmiendo. ¡Eso es aproximadamente 13-16 horas al día!</p>
+        </div>
+
+        <form id="formulario" class="form-container">
+          <div class="form-group">
+            <label for="nombre"><i class="fas fa-cat"></i> Nombre de tu gato:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Garfield, Luna, Simba..." required>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-home"></i> ¿Dónde prefiere estar tu gato?</label>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input id="interior" type="radio" value="Interior" name="ubicacion">
+                <label for="interior">Interior</label>
+              </div>
+              <div class="radio-item">
+                <input id="exterior" type="radio" value="Exterior" name="ubicacion">
+                <label for="exterior">Exterior</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-star"></i> ¿Cómo es tu gato?</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input id="cariñoso" type="checkbox" name="personalidad" value="Cariñoso">
+                <label for="cariñoso">Cariñoso</label>
+              </div>
+              <div class="checkbox-item">
+                <input id="travieso" type="checkbox" name="personalidad" value="Travieso">
+                <label for="travieso">Travieso</label>
+              </div>
+              <div class="checkbox-item">
+                <input id="jugueton" type="checkbox" name="personalidad" value="Juguetón">
+                <label for="jugueton">Juguetón</label>
+              </div>
+              <div class="checkbox-item">
+                <input id="dormilon" type="checkbox" name="personalidad" value="Dormilón">
+                <label for="dormilon">Dormilón</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit">
+            <i class="fas fa-paper-plane"></i> Enviar información
+          </button>
+
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Procesando información...</p>
+          </div>
+
+          <div class="success-message" id="success">
+            <i class="fas fa-check-circle"></i> ¡Gracias por compartir la información sobre tu gato!
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <h3><i class="fas fa-paw"></i> CatHub</h3>
+      <p>Gracias por visitar nuestra aplicación. Esperamos que hayas disfrutado explorando el mundo felino.</p>
+      <p>Para más información visita <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
+      <p>Si tienes preguntas o sugerencias, no dudes en <a href="#contacto">contactarnos</a>.</p>
+      <p>&copy; 2024 CatHub. Todos los derechos reservados. <i class="fas fa-heart" style="color: #e74c3c;"></i></p>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Form submission with loading animation
+    document.getElementById('formulario').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const loading = document.getElementById('loading');
+      const success = document.getElementById('success');
+      
+      // Show loading
+      loading.style.display = 'block';
+      success.style.display = 'none';
+      
+      // Simulate form processing
+      setTimeout(() => {
+        loading.style.display = 'none';
+        success.style.display = 'block';
+        
+        // Reset form after 3 seconds
+        setTimeout(() => {
+          this.reset();
+          success.style.display = 'none';
+        }, 3000);
+      }, 2000);
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+      } else {
+        nav.style.background = 'rgba(255, 255, 255, 0.95)';
+      }
+    });
+
+    // Add hover effects to gallery items
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.05)';
+      });
+      
+      item.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+         // Observe all sections
+     document.querySelectorAll('section').forEach(section => {
+       section.style.opacity = '0';
+       section.style.transform = 'translateY(50px)';
+       section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+       observer.observe(section);
+     });
+
+     // Social Feed Functionality
+     const catImages = [
+       'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1543852786-1cf6624b998d?w=600&h=400&fit=crop',
+       'https://images.unsplash.com/photo-1557246565-8a3d3ab5d7f6?w=600&h=400&fit=crop'
+     ];
+
+     const userNames = [
+       'CatLover123', 'GatoFeliz', 'AmanteDeGatos', 'MiauMiau', 'GatitoLindo',
+       'CatWorld', 'GatoAdorable', 'MascotaFeliz', 'GatoTravieso', 'CatFamily'
+     ];
+
+     const catDescriptions = [
+       '¡Mi gatito durmiendo en su lugar favorito! 😴🐱',
+       '¡Mira qué travieso está hoy! 🐾✨',
+       'Disfrutando de su comida favorita 🍝😸',
+       'Jugando con sus juguetes favoritos 🎾🐱',
+       '¡Qué lindo cuando ronronea! 😍',
+       'Explorando el jardín 🌸🐾',
+       '¡Hora de la siesta! 😴💤',
+       '¡Mi compañero perfecto! ❤️🐱'
+     ];
+
+     // Like functionality
+     document.querySelectorAll('.like-btn').forEach(btn => {
+       btn.addEventListener('click', function() {
+         const span = this.querySelector('span');
+         const currentLikes = parseInt(span.textContent);
+         
+         if (this.classList.contains('liked')) {
+           this.classList.remove('liked');
+           span.textContent = currentLikes - 1;
+         } else {
+           this.classList.add('liked');
+           span.textContent = currentLikes + 1;
+         }
+       });
+     });
+
+     // Load more posts
+     document.getElementById('loadMoreBtn').addEventListener('click', function() {
+       const btn = this;
+       const socialFeed = document.querySelector('.social-feed');
+       
+       btn.classList.add('loading');
+       btn.innerHTML = '<i class="fas fa-sync-alt"></i> Cargando...';
+       
+       setTimeout(() => {
+         // Create new random post
+         const newPost = createRandomPost();
+         socialFeed.appendChild(newPost);
+         
+         btn.classList.remove('loading');
+         btn.innerHTML = '<i class="fas fa-sync-alt"></i> Cargar más gatos';
+         
+         // Add like functionality to new post
+         const newLikeBtn = newPost.querySelector('.like-btn');
+         newLikeBtn.addEventListener('click', function() {
+           const span = this.querySelector('span');
+           const currentLikes = parseInt(span.textContent);
+           
+           if (this.classList.contains('liked')) {
+             this.classList.remove('liked');
+             span.textContent = currentLikes - 1;
+           } else {
+             this.classList.add('liked');
+             span.textContent = currentLikes + 1;
+           }
+         });
+       }, 1500);
+     });
+
+     function createRandomPost() {
+       const randomImage = catImages[Math.floor(Math.random() * catImages.length)];
+       const randomName = userNames[Math.floor(Math.random() * userNames.length)];
+       const randomDescription = catDescriptions[Math.floor(Math.random() * catDescriptions.length)];
+       const randomLikes = Math.floor(Math.random() * 100) + 10;
+       const randomComments = Math.floor(Math.random() * 20) + 1;
+       const randomTime = ['Hace 1 hora', 'Hace 3 horas', 'Hace 6 horas', 'Hace 1 día'][Math.floor(Math.random() * 4)];
+       
+       const post = document.createElement('div');
+       post.className = 'post';
+       post.innerHTML = `
+         <div class="post-header">
+           <img src="https://images.unsplash.com/photo-${Math.floor(Math.random() * 1000000)}?w=50&h=50&fit=crop&crop=face" alt="Usuario" class="user-avatar">
+           <div class="post-info">
+             <h4>${randomName}</h4>
+             <span class="post-time">${randomTime}</span>
+           </div>
+           <button class="more-options"><i class="fas fa-ellipsis-h"></i></button>
+         </div>
+         
+         <div class="post-content">
+           <p>${randomDescription}</p>
+           <img src="${randomImage}" alt="Gato" class="post-image">
+         </div>
+         
+         <div class="post-actions">
+           <button class="action-btn like-btn" data-likes="${randomLikes}">
+             <i class="fas fa-heart"></i>
+             <span>${randomLikes}</span>
+           </button>
+           <button class="action-btn comment-btn">
+             <i class="fas fa-comment"></i>
+             <span>${randomComments}</span>
+           </button>
+           <button class="action-btn share-btn">
+             <i class="fas fa-share"></i>
+             <span>Compartir</span>
+           </button>
+         </div>
+       `;
+       
+       return post;
+     }
+
+     // Upload functionality
+     const uploadArea = document.getElementById('uploadArea');
+     const imageUpload = document.getElementById('imageUpload');
+     const uploadPreview = document.getElementById('uploadPreview');
+     const previewImage = document.getElementById('previewImage');
+     const postText = document.getElementById('postText');
+     const postBtn = document.getElementById('postBtn');
+
+     // Drag and drop functionality
+     uploadArea.addEventListener('dragover', function(e) {
+       e.preventDefault();
+       this.classList.add('dragover');
+     });
+
+     uploadArea.addEventListener('dragleave', function(e) {
+       e.preventDefault();
+       this.classList.remove('dragover');
+     });
+
+     uploadArea.addEventListener('drop', function(e) {
+       e.preventDefault();
+       this.classList.remove('dragover');
+       
+       const files = e.dataTransfer.files;
+       if (files.length > 0 && files[0].type.startsWith('image/')) {
+         handleImageUpload(files[0]);
+       }
+     });
+
+     uploadArea.addEventListener('click', function() {
+       imageUpload.click();
+     });
+
+     imageUpload.addEventListener('change', function(e) {
+       if (e.target.files.length > 0) {
+         handleImageUpload(e.target.files[0]);
+       }
+     });
+
+     function handleImageUpload(file) {
+       const reader = new FileReader();
+       reader.onload = function(e) {
+         previewImage.src = e.target.result;
+         uploadArea.style.display = 'none';
+         uploadPreview.style.display = 'block';
+         checkFormValidity();
+       };
+       reader.readAsDataURL(file);
+     }
+
+     function removeImage() {
+       uploadArea.style.display = 'block';
+       uploadPreview.style.display = 'none';
+       imageUpload.value = '';
+       postText.value = '';
+       checkFormValidity();
+     }
+
+     postText.addEventListener('input', checkFormValidity);
+
+     function checkFormValidity() {
+       const hasImage = uploadPreview.style.display !== 'none';
+       const hasText = postText.value.trim().length > 0;
+       postBtn.disabled = !(hasImage || hasText);
+     }
+
+     postBtn.addEventListener('click', function() {
+       if (postBtn.disabled) return;
+       
+       // Show success notification
+       showNotification('¡Post publicado con éxito! 🐱✨');
+       
+       // Reset form
+       removeImage();
+       
+       // Add new post to feed
+       const socialFeed = document.querySelector('.social-feed');
+       const newPost = createUserPost(postText.value, previewImage.src);
+       socialFeed.insertBefore(newPost, socialFeed.firstChild);
+       
+       // Add like functionality to new post
+       const newLikeBtn = newPost.querySelector('.like-btn');
+       newLikeBtn.addEventListener('click', function() {
+         const span = this.querySelector('span');
+         const currentLikes = parseInt(span.textContent);
+         
+         if (this.classList.contains('liked')) {
+           this.classList.remove('liked');
+           span.textContent = currentLikes - 1;
+         } else {
+           this.classList.add('liked');
+           span.textContent = currentLikes + 1;
+         }
+       });
+     });
+
+     function createUserPost(text, imageSrc) {
+       const post = document.createElement('div');
+       post.className = 'post';
+       post.style.animation = 'slideInDown 0.5s ease';
+       post.innerHTML = `
+         <div class="post-header">
+           <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=50&h=50&fit=crop&crop=face" alt="Usuario" class="user-avatar">
+           <div class="post-info">
+             <h4>Tú</h4>
+             <span class="post-time">Ahora</span>
+           </div>
+           <button class="more-options"><i class="fas fa-ellipsis-h"></i></button>
+         </div>
+         
+         <div class="post-content">
+           <p>${text}</p>
+           <img src="${imageSrc}" alt="Tu gato" class="post-image">
+         </div>
+         
+         <div class="post-actions">
+           <button class="action-btn like-btn" data-likes="0">
+             <i class="fas fa-heart"></i>
+             <span>0</span>
+           </button>
+           <button class="action-btn comment-btn">
+             <i class="fas fa-comment"></i>
+             <span>0</span>
+           </button>
+           <button class="action-btn share-btn">
+             <i class="fas fa-share"></i>
+             <span>Compartir</span>
+           </button>
+         </div>
+       `;
+       
+       return post;
+     }
+
+     function showNotification(message) {
+       const notification = document.createElement('div');
+       notification.className = 'notification';
+       notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+       document.body.appendChild(notification);
+       
+       setTimeout(() => {
+         notification.classList.add('show');
+       }, 100);
+       
+       setTimeout(() => {
+         notification.classList.remove('show');
+         setTimeout(() => {
+           document.body.removeChild(notification);
+         }, 300);
+       }, 3000);
+     }
+  </script>
+</body>
+</html>
